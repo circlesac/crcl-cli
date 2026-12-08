@@ -107,7 +107,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           shopt -s nullglob
-          gh release upload "v${{ needs.version.outputs.version }}" ${{ matrix.name }}.tar.gz ${{ matrix.name }}.zip crcl_*.deb --clobber
+          gh release upload "v${{ needs.version.outputs.version }}" ${{ matrix.name }}.* crcl_*.deb --clobber
 
   github-release:
     needs: [version, build]
